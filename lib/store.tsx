@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import { LESSONS } from "./content";
+import { applyResult, migrateResults, resultPercent } from "./results";
 import { ACCOUNTS, accountById, childrenOf } from "./seed";
 import type {
   Account,
@@ -90,7 +91,15 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const parsed = JSON.parse(raw) as Partial<AppState>;
-        setState((prev) => ({ ...prev, ...parsed }));
+        setState((prev) => ({
+          ...prev,
+          ...parsed,
+          // Old quizzes had 3 questions and new ones have 6. Rebuild the
+          // history so each student keeps the best percentage, not the best
+          // raw score, and drop records that cannot be compared.
+          results:
+            parsed.results === undefined ? prev.results : migrateResults(parsed.results),
+        }));
       }
     } catch {
       // ignore a broken demo store
@@ -128,22 +137,23 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  // One result per student and lesson. A retry keeps the best percentage, so
+  // the history and the average cannot be inflated by submitting many times,
+  // and a 3-question result is never beaten by a worse 6-question result.
   const saveResult = useCallback(
     (studentId: string, lessonId: string, score: number, total: number) => {
-      setState((prev) => ({
-        ...prev,
-        results: [
-          {
-            id: `r-${Date.now()}`,
-            studentId,
-            lessonId,
-            score,
-            total,
-            at: new Date().toISOString(),
-          },
-          ...prev.results,
-        ],
-      }));
+      setState((prev) => {
+        const results = applyResult(prev.results, {
+          id: `r-${Date.now()}`,
+          studentId,
+          lessonId,
+          score,
+          total,
+          at: new Date().toISOString(),
+        });
+        if (results === prev.results) return prev;
+        return { ...prev, results };
+      });
     },
     [],
   );
@@ -239,7 +249,7 @@ export function completedLessons(progress: Record<string, string[]>, studentId: 
 export function quizAverage(results: QuizResult[], studentId: string): number | null {
   const mine = results.filter((r) => r.studentId === studentId);
   if (mine.length === 0) return null;
-  const totalScore = mine.reduce((sum, r) => sum + r.score / r.total, 0);
+  const totalScore = mine.reduce((sum, r) => sum + resultPercent(r.score, r.total), 0);
   return Math.round((totalScore / mine.length) * 100);
 }
 

@@ -100,6 +100,10 @@ export const LESSONS: Lesson[] = [
     minutes: 20,
     board: "AP State Board (sample)",
     reviewed: true,
+    interactive: "angles",
+    // The English lesson is checked. The Urdu, Hindi and Telugu maths words are
+    // written but not yet checked by a teacher, so the page says so.
+    pendingTerminology: ["ur", "hi", "te"],
     keywords: [
       "angle", "angles", "degrees", "right", "acute", "obtuse", "triangle", "turn", "90", "180", "360",
       "కోణం", "कोण",
@@ -119,38 +123,56 @@ export const LESSONS: Lesson[] = [
     body: {
       en: [
         "An angle is the amount of turn between two lines that meet at a point. We measure angles in degrees, written with the symbol °.",
-        "A right angle is exactly 90°. A straight line is 180° and a full turn is 360°. An angle smaller than 90° is acute. An angle between 90° and 180° is obtuse.",
+        "A right angle is exactly 90°. A straight line is 180° and a full turn is 360°. An angle smaller than 90° is acute. An angle between 90° and 180° is obtuse. An angle between 180° and 360° is reflex.",
         "The three angles inside a triangle always add up to 180°. If two angles are 50° and 60°, the third angle is 70°.",
+      ],
+      ur: [
+        "زاویہ ایک نقطے پر ملنے والی دو لکیروں کے درمیان موڑ کی مقدار ہے۔ ہم زاویوں کو ڈگری میں ناپتے ہیں، جس کا نشان ° ہے۔",
+        "قائمہ زاویہ بالکل 90° ہوتا ہے۔ سیدھی لکیر 180° اور پورا چکر 360° ہوتا ہے۔ 90° سے چھوٹا زاویہ حادہ زاویہ ہے۔ 90° اور 180° کے درمیان کا زاویہ منفرجہ زاویہ ہے۔ 180° اور 360° کے درمیان کا زاویہ منعکسہ زاویہ ہے۔",
+        "مثلث کے تین اندرونی زاویوں کا جوڑ ہمیشہ 180° ہوتا ہے۔ اگر دو زاویے 50° اور 60° ہوں تو تیسرا زاویہ 70° ہوگا۔",
       ],
       te: [
         "ఒక బిందువు వద్ద కలిసే రెండు రేఖల మధ్య మలుపు పరిమాణాన్ని కోణం అంటారు. కోణాలను డిగ్రీలలో (°) కొలుస్తారు.",
-        "లంబ కోణం సరిగ్గా 90°. సరళ రేఖ 180°, పూర్తి మలుపు 360°. 90° కంటే చిన్న కోణం అల్ప కోణం. 90° నుండి 180° మధ్య కోణం అధిక కోణం.",
+        "లంబ కోణం సరిగ్గా 90°. సరళ రేఖ 180°, పూర్తి మలుపు 360°. 90° కంటే చిన్న కోణం అల్ప కోణం. 90° నుండి 180° మధ్య కోణం అధిక కోణం. 180° నుండి 360° మధ్య కోణం ప్రతిఫల కోణం.",
         "త్రిభుజంలోని మూడు కోణాల మొత్తం ఎప్పుడూ 180°. రెండు కోణాలు 50° మరియు 60° అయితే, మూడవ కోణం 70°.",
       ],
       hi: [
         "एक बिंदु पर मिलने वाली दो रेखाओं के बीच के मोड़ को कोण कहते हैं। कोण डिग्री (°) में नापे जाते हैं।",
-        "समकोण ठीक 90° होता है। सीधी रेखा 180° और पूरा घेरा 360° होता है। 90° से छोटा कोण न्यून कोण है। 90° से 180° के बीच का कोण अधिक कोण है।",
+        "समकोण ठीक 90° होता है। सीधी रेखा 180° और पूरा घेरा 360° होता है। 90° से छोटा कोण न्यून कोण है। 90° से 180° के बीच का कोण अधिक कोण है। 180° से 360° के बीच का कोण प्रतिवर्ती कोण है।",
         "त्रिभुज के तीनों कोणों का जोड़ 180° होता है। यदि दो कोण 50° और 60° हैं, तो तीसरा कोण 70° है।",
       ],
     },
     quiz: [
       {
         id: "ma-q1",
-        prompt: { en: "How many degrees are in a right angle?", te: "లంబ కోణంలో ఎన్ని డిగ్రీలు?", hi: "समकोण में कितनी डिग्री होती हैं?" },
+        prompt: {
+          en: "How many degrees are in a right angle?",
+          te: "లంబ కోణంలో ఎన్ని డిగ్రీలు?",
+          hi: "समकोण में कितनी डिग्री होती हैं?",
+          ur: "قائمہ زاویے میں کتنی ڈگریاں ہوتی ہیں؟",
+        },
         options: [
-          { id: "a", text: { en: "90°", te: "90°", hi: "90°" } },
-          { id: "b", text: { en: "180°", te: "180°", hi: "180°" } },
-          { id: "c", text: { en: "360°", te: "360°", hi: "360°" } },
+          { id: "a", text: { en: "90°", te: "90°", hi: "90°", ur: "90°" } },
+          { id: "b", text: { en: "180°", te: "180°", hi: "180°", ur: "180°" } },
+          { id: "c", text: { en: "360°", te: "360°", hi: "360°", ur: "360°" } },
         ],
         answer: "a",
       },
       {
         id: "ma-q2",
-        prompt: { en: "An angle of 120° is…", te: "120° కోణం…", hi: "120° का कोण…" },
+        prompt: {
+          en: "An angle of 120° is…",
+          te: "120° కోణం…",
+          hi: "120° का कोण…",
+          ur: "120° کا زاویہ…",
+        },
         options: [
-          { id: "a", text: { en: "Acute", te: "అల్ప కోణం", hi: "न्यून कोण" } },
-          { id: "b", text: { en: "Obtuse", te: "అధిక కోణం", hi: "अधिक कोण" } },
-          { id: "c", text: { en: "Right", te: "లంబ కోణం", hi: "समकोण" } },
+          { id: "a", text: { en: "Acute", te: "అల్ప కోణం", hi: "न्यून कोण", ur: "حادہ زاویہ" } },
+          {
+            id: "b",
+            text: { en: "Obtuse", te: "అధిక కోణం", hi: "अधिक कोण", ur: "منفرجہ زاویہ" },
+          },
+          { id: "c", text: { en: "Right", te: "లంబ కోణం", hi: "समकोण", ur: "قائمہ زاویہ" } },
         ],
         answer: "b",
       },
@@ -160,13 +182,65 @@ export const LESSONS: Lesson[] = [
           en: "Two angles of a triangle are 50° and 60°. What is the third?",
           te: "త్రిభుజంలో రెండు కోణాలు 50° మరియు 60°. మూడవది ఎంత?",
           hi: "त्रिभुज के दो कोण 50° और 60° हैं। तीसरा कितना है?",
+          ur: "مثلث کے دو زاویے 50° اور 60° ہیں۔ تیسرا کتنا ہے؟",
         },
         options: [
-          { id: "a", text: { en: "70°", te: "70°", hi: "70°" } },
-          { id: "b", text: { en: "80°", te: "80°", hi: "80°" } },
-          { id: "c", text: { en: "110°", te: "110°", hi: "110°" } },
+          { id: "a", text: { en: "70°", te: "70°", hi: "70°", ur: "70°" } },
+          { id: "b", text: { en: "80°", te: "80°", hi: "80°", ur: "80°" } },
+          { id: "c", text: { en: "110°", te: "110°", hi: "110°", ur: "110°" } },
         ],
         answer: "a",
+      },
+      {
+        id: "ma-q4",
+        prompt: {
+          en: "A straight line makes an angle of how many degrees?",
+          te: "సరళ రేఖ ఎన్ని డిగ్రీల కోణాన్ని చేస్తుంది?",
+          hi: "सीधी रेखा कितनी डिग्री का कोण बनाती है?",
+          ur: "سیدھی لکیر کتنے ڈگری کا زاویہ بناتی ہے؟",
+        },
+        options: [
+          { id: "a", text: { en: "90°", te: "90°", hi: "90°", ur: "90°" } },
+          { id: "b", text: { en: "180°", te: "180°", hi: "180°", ur: "180°" } },
+          { id: "c", text: { en: "270°", te: "270°", hi: "270°", ur: "270°" } },
+        ],
+        answer: "b",
+      },
+      {
+        id: "ma-q5",
+        prompt: {
+          en: "An angle of 250° is…",
+          te: "250° కోణం…",
+          hi: "250° का कोण…",
+          ur: "250° کا زاویہ…",
+        },
+        options: [
+          { id: "a", text: { en: "Acute", te: "అల్ప కోణం", hi: "न्यून कोण", ur: "حادہ زاویہ" } },
+          {
+            id: "b",
+            text: { en: "Reflex", te: "ప్రతిఫల కోణం", hi: "प्रतिवर्ती कोण", ur: "منعکسہ زاویہ" },
+          },
+          {
+            id: "c",
+            text: { en: "Straight", te: "సరళ కోణం", hi: "ऋजु कोण", ur: "مستقیم زاویہ" },
+          },
+        ],
+        answer: "b",
+      },
+      {
+        id: "ma-q6",
+        prompt: {
+          en: "Two angles of a triangle are 90° and 45°. What is the third?",
+          te: "త్రిభుజంలో రెండు కోణాలు 90° మరియు 45°. మూడవది ఎంత?",
+          hi: "त्रिभुज के दो कोण 90° और 45° हैं। तीसरा कितना है?",
+          ur: "مثلث کے دو زاویے 90° اور 45° ہیں۔ تیسرا کتنا ہے؟",
+        },
+        options: [
+          { id: "a", text: { en: "30°", te: "30°", hi: "30°", ur: "30°" } },
+          { id: "b", text: { en: "45°", te: "45°", hi: "45°", ur: "45°" } },
+          { id: "c", text: { en: "90°", te: "90°", hi: "90°", ur: "90°" } },
+        ],
+        answer: "b",
       },
     ],
   },

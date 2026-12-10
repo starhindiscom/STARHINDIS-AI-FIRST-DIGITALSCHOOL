@@ -47,9 +47,14 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       <header className="border-b border-slate-200 bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-3">
           <Link href={`/${me.role === "student" ? "student" : me.role}`} className="flex items-center gap-2">
-            <span className="grid h-9 w-9 place-items-center rounded-xl bg-brand-600 text-sm font-bold text-white">
-              SH
-            </span>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/images/star-hindis-original.png"
+              alt="Star Hindis Digital School"
+              width={40}
+              height={40}
+              className="h-8 w-8 shrink-0 sm:h-10 sm:w-10"
+            />
             <span className="text-sm font-bold leading-tight sm:text-base">{t(lang, "appName")}</span>
           </Link>
 

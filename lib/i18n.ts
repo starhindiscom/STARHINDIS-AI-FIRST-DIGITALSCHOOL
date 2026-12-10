@@ -56,6 +56,23 @@ type Dict = {
   subject: string;
   classLabel: string;
   reviewInProgress: string;
+  terminologyPending: string;
+
+  angleExamples: string;
+  angleExplorer: string;
+  angleExplorerHint: string;
+  angleSmaller: string;
+  angleLarger: string;
+  angleFigure: string;
+  angleAcute: string;
+  angleRight: string;
+  angleObtuse: string;
+  angleStraight: string;
+  angleReflex: string;
+  angleFullTurn: string;
+  degreesLabel: string;
+  quickPick: string;
+  retryNote: string;
 
   tutorTitle: string;
   tutorIntro: string;
@@ -195,6 +212,79 @@ const dict: Record<keyof Dict, Record<Lang, string>> = {
     te: "ఈ అనువాదం సమీక్షలో ఉంది. ఇంగ్లీష్ వచనం చూపబడుతోంది.",
     hi: "इस अनुवाद की समीक्षा चल रही है। अंग्रेज़ी पाठ दिखाया जा रहा है।",
     ur: "اس ترجمے کا جائزہ جاری ہے۔ انگریزی متن دکھایا جا رہا ہے۔",
+  },
+
+  terminologyPending: {
+    en: "The maths words in this language are still being checked by a teacher. Read them with care until the check is done.",
+    te: "ఈ భాషలోని గణిత పదాలు ఇంకా ఉపాధ్యాయుడి పరిశీలనలో ఉన్నాయి. పరిశీలన పూర్తయ్యే వరకు జాగ్రత్తగా చదవండి.",
+    hi: "इस भाषा के गणित के शब्द अभी शिक्षक की जाँच में हैं। जाँच पूरी होने तक ध्यान से पढ़ें।",
+    ur: "اس زبان کے ریاضی کے الفاظ ابھی استاد کی جانچ میں ہیں۔ جانچ مکمل ہونے تک احتیاط سے پڑھیں۔",
+  },
+
+  angleExamples: {
+    en: "Types of angles",
+    te: "కోణాల రకాలు",
+    hi: "कोणों के प्रकार",
+    ur: "زاویوں کی اقسام",
+  },
+  angleExplorer: {
+    en: "Angle explorer",
+    te: "కోణ అన్వేషకం",
+    hi: "कोण अन्वेषक",
+    ur: "زاویہ دریافت کریں",
+  },
+  angleExplorerHint: {
+    en: "Move the slider or press the arrow keys to change the angle. The drawing and the name change with it.",
+    te: "కోణాన్ని మార్చడానికి స్లైడర్ కదిలించండి లేదా బాణం గుర్తులను నొక్కండి. చిత్రం మరియు పేరు మారుతాయి.",
+    hi: "कोण बदलने के लिए स्लाइडर खिसकाएँ या तीर की कुंजियाँ दबाएँ। चित्र और नाम बदल जाएगा।",
+    ur: "زاویہ بدلنے کے لیے سلائیڈر ہلائیں یا تیر کے بٹن دبائیں۔ تصویر اور نام بدل جائے گا۔",
+  },
+  angleSmaller: {
+    en: "Make the angle smaller",
+    te: "కోణాన్ని చిన్నగా చేయండి",
+    hi: "कोण छोटा करें",
+    ur: "زاویہ چھوٹا کریں",
+  },
+  angleLarger: {
+    en: "Make the angle larger",
+    te: "కోణాన్ని పెద్దగా చేయండి",
+    hi: "कोण बड़ा करें",
+    ur: "زاویہ بڑا کریں",
+  },
+  angleFigure: {
+    en: "Drawing of a {kind}, {deg} degrees",
+    te: "{kind}, {deg} డిగ్రీల చిత్రం",
+    hi: "{kind}, {deg} डिग्री का चित्र",
+    ur: "{kind}، {deg} ڈگری کی تصویر",
+  },
+  angleAcute: { en: "acute angle", te: "అల్ప కోణం", hi: "न्यून कोण", ur: "حادہ زاویہ" },
+  angleRight: { en: "right angle", te: "లంబ కోణం", hi: "समकोण", ur: "قائمہ زاویہ" },
+  angleObtuse: { en: "obtuse angle", te: "అధిక కోణం", hi: "अधिक कोण", ur: "منفرجہ زاویہ" },
+  angleStraight: {
+    en: "straight angle",
+    te: "సరళ కోణం",
+    hi: "ऋजु कोण",
+    ur: "مستقیم زاویہ",
+  },
+  angleReflex: {
+    en: "reflex angle",
+    te: "ప్రతిఫల కోణం",
+    hi: "प्रतिवर्ती कोण",
+    ur: "منعکسہ زاویہ",
+  },
+  angleFullTurn: {
+    en: "full turn",
+    te: "పూర్తి మలుపు",
+    hi: "पूरा घेरा",
+    ur: "پورا چکر",
+  },
+  degreesLabel: { en: "Degrees", te: "డిగ్రీలు", hi: "डिग्री", ur: "ڈگری" },
+  quickPick: { en: "Quick pick", te: "త్వరిత ఎంపిక", hi: "तुरंत चुनें", ur: "جلدی چنیں" },
+  retryNote: {
+    en: "You can try the quiz again. Only your best score for this lesson is kept.",
+    te: "మీరు క్విజ్ మళ్లీ ప్రయత్నించవచ్చు. ఈ పాఠానికి మీ బెస్ట్ స్కోరు మాత్రమే ఉంచబడుతుంది.",
+    hi: "आप क्विज़ फिर आज़मा सकते हैं। इस पाठ का केवल आपका सबसे अच्छा स्कोर रखा जाता है।",
+    ur: "آپ کوئز دوبارہ آزما سکتے ہیں۔ اس سبق کا صرف آپ کا بہترین اسکور رکھا جاتا ہے۔",
   },
 
   tutorTitle: { en: "AI Tutor", te: "AI ట్యూటర్", hi: "AI ट्यूटर", ur: "اے آئی ٹیوٹر" },

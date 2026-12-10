@@ -39,7 +39,14 @@ export default function SignInPage() {
   return (
     <div className="min-h-screen bg-gradient-to-b from-brand-700 via-brand-600 to-slate-900 text-white">
       <header className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-4">
-        <span className="grid h-10 w-10 place-items-center rounded-xl bg-white/15 font-bold">SH</span>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/images/star-hindis-original.png"
+          alt="Star Hindis Digital School"
+          width={48}
+          height={48}
+          className="h-10 w-10 shrink-0 sm:h-12 sm:w-12"
+        />
         <div className="leading-tight">
           <p className="text-sm font-bold sm:text-base">{t(lang, "appName")}</p>
           <p className="text-xs text-white/70">{t(lang, "pilot")}</p>
@@ -51,6 +58,14 @@ export default function SignInPage() {
 
       <main className="mx-auto grid max-w-6xl gap-8 px-4 pb-16 pt-6 lg:grid-cols-[1.1fr_1fr] lg:pt-14">
         <section>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/images/star-hindis-original.png"
+            alt="Star Hindis Digital School"
+            width={96}
+            height={96}
+            className="mb-4 h-16 w-16 sm:h-24 sm:w-24"
+          />
           <p className="pill bg-white/15 text-white">{t(lang, "pilot")}</p>
           <h1 className="mt-4 text-4xl font-black leading-tight sm:text-5xl">
             {t(lang, "tagline")}

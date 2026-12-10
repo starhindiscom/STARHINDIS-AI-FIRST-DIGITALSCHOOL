@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import AngleBoard from "@/components/AngleBoard";
 import Quiz from "@/components/Quiz";
 import { lessonById, subjectById } from "@/lib/content";
 import { hasTranslation, pick, pickLines, t } from "@/lib/i18n";
@@ -26,6 +27,7 @@ export default function LessonPage({ params }: { params: { id: string } }) {
   const paragraphs = pickLines(lang, lesson.body);
   const isDone = (state.progress[me.id] ?? []).includes(lesson.id);
   const translated = hasTranslation(lang, lesson.body);
+  const terminologyPending = (lesson.pendingTerminology ?? []).includes(lang);
 
   return (
     <div className="space-y-5">
@@ -55,6 +57,12 @@ export default function LessonPage({ params }: { params: { id: string } }) {
             {t(lang, "reviewInProgress")}
           </p>
         )}
+
+        {terminologyPending && (
+          <p className="mt-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-800">
+            {t(lang, "terminologyPending")}
+          </p>
+        )}
       </header>
 
       <article className="card">
@@ -68,6 +76,8 @@ export default function LessonPage({ params }: { params: { id: string } }) {
           {t(lang, "subject")}: {lesson.board}
         </p>
       </article>
+
+      {lesson.interactive === "angles" && <AngleBoard />}
 
       <Quiz lesson={lesson} studentId={me.id} />
 

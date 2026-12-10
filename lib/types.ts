@@ -24,6 +24,13 @@ export interface Lesson {
   body: PartialLines;
   keywords: string[];
   quiz: Question[];
+  /** An optional interactive figure that the lesson page renders under the text. */
+  interactive?: "angles";
+  /**
+   * Languages whose subject terms are written but not yet checked by a teacher.
+   * The lesson page shows a notice in these languages.
+   */
+  pendingTerminology?: Lang[];
 }
 
 export interface Subject {

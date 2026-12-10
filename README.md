@@ -21,7 +21,8 @@ npm run build
 | Sign in | Demo accounts for student, parent and teacher. Session and progress are stored in `localStorage`. |
 | Languages | English, Telugu, Hindi and Urdu. Full UI translation, Urdu is right-to-left. |
 | Lessons | 5 reviewed sample lessons (Maths, Science, AI, English) with class, board and review status. |
-| Quizzes | 3 questions per lesson. Answers are checked on the client; results are saved and shown to parent and teacher. |
+| Interactive lesson | "Understanding angles" is the reference lesson: diagrams for acute, right, obtuse, straight and reflex angles, and an angle explorer with a slider, arrow-key control and spoken degree and name. |
+| Quizzes | 3 to 6 questions per lesson. Answers are checked on the client; results are saved and shown to parent and teacher. A retry keeps only the best score for that lesson. |
 | AI tutor | `lib/tutor.ts` retrieves answers from reviewed lesson text only. It shows the source and a confidence level, and it says "ask your teacher" when no lesson covers the question. |
 | Teacher escalation | The student sends an unanswered question to the teacher; the teacher replies in `/teacher`; the reply appears in the student's tutor page. |
 | Parent portal | Progress, quiz results, attendance, consent toggles, data deletion request. A parent sees only their own children. |
@@ -34,15 +35,18 @@ npm run build
   The tutor is a keyword retrieval stub, not an LLM call, so no cost or key is needed.
 - Lesson text is sample material written for this demo. It is not an official board
   curriculum, and no third-party textbook content is used.
-- Urdu lesson body text is intentionally absent to show the "translation in review"
-  state. Machine translation cannot approve a lesson.
+- English is the checked text. The Urdu, Hindi and Telugu maths words in the
+  angles lesson are written but not yet checked by a teacher, so the lesson page
+  shows a notice in those languages. Other lessons still show the "translation in
+  review" state, because machine translation cannot approve a lesson.
 
 ## Structure
 
 ```
 app/                 routes: sign in, student, parent, teacher
-components/          Shell, Quiz, language switch
+components/          Shell, Quiz, AngleBoard, language switch
 lib/                 i18n, seed data, lesson content, tutor retrieval, store
+public/images/       star-hindis-original.png (approved logo), star-hindis-logo.svg (wrapper)
 docs/PRD.md          product requirements document
 ```
 
